@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>Mannan Restaurant | Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/navigation.js"></script>
+  <script defer src="js/dashboard.js"></script>
+  <script defer src="js/pos.js"></script>
+  <script defer src="js/orders.js"></script>
+  <script defer src="js/tables.js"></script>
+  <script defer src="js/kitchen.js"></script>
+  <script defer src="js/menu.js"></script>
+  <script defer src="js/inventory.js"></script>
+  <script defer src="js/customers.js"></script>
+  <script defer src="js/staff.js"></script>
+  <script defer src="js/reports.js"></script>
+  <script defer src="js/settings.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">♨</div>
+        <div>
+          <div class="brand-name">Mannan</div><small>RESTAURANT</small>
+        </div><button class="icon-btn sidebar-close" id="sidebarClose">×</button>
+      </div>
+      <div class="restaurant-chip"><span class="live-dot"></span> Restaurant is open</div>
+      <nav class="nav-list" id="navList">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-link" data-page="pos"><span>▣</span> POS / Billing <b class="nav-tag">NEW</b></button>
+        <button class="nav-link" data-page="orders"><span>☷</span> Orders <i id="orderBadge">0</i></button>
+        <button class="nav-link" data-page="tables"><span>▤</span> Tables</button>
+        <button class="nav-link" data-page="kitchen"><span>♨</span> Kitchen <i id="kitchenBadge">0</i></button>
+        <button class="nav-link" data-page="menu"><span>☷</span> Menu</button>
+        <button class="nav-link" data-page="inventory"><span>▣</span> Inventory</button>
+        <button class="nav-link" data-page="customers"><span>♙</span> Customers</button>
+        <button class="nav-link" data-page="staff"><span>♟</span> Staff</button>
+        <button class="nav-link" data-page="reports"><span>▥</span> Reports</button>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-promo">
+        <div class="promo-icon">🍛</div><strong>Good food.<br>Great moments.</strong>
+        <p>Serve happiness, every day.</p><button class="btn btn-light" data-page="pos">Create order →</button>
+      </div>
+      <div class="sidebar-foot"><span>●</span> v1.0.0 <span>Made for Mannan</span></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle">☰</button>
+        <div class="search-wrap"><span>⌕</span><input id="globalSearch" placeholder="Search orders, menu, customers...">
+        </div>
+        <div class="top-actions"><button class="icon-btn" id="themeToggle" title="Toggle theme">☾</button><button
+            class="icon-btn notification-btn" id="notificationBtn">♧<i></i></button>
+          <div class="profile">
+            <div class="avatar">A</div>
+            <div><strong>Admin User</strong><small>Owner</small></div><span>⌄</span>
+          </div>
+        </div>
+      </header>
+      <section class="page-content" id="pageContent"></section>
+    </main>
+  </div>
+  <div class="toast-container" id="toastContainer"></div>
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modal"></div>
+  </div>
+</body>
+
+</html>
