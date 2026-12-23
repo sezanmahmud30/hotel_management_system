@@ -1,0 +1,9 @@
+window.$=(s,root=document)=>root.querySelector(s);window.$$=(s,root=document)=>[...root.querySelectorAll(s)];
+window.money=n=>"৳ "+Number(n||0).toLocaleString("en-BD");window.escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+window.toast=msg=>{const el=document.createElement("div");el.className="toast";el.textContent=msg;$("#toastContainer").append(el);setTimeout(()=>el.remove(),2800)};
+window.uid=()=>Date.now()+Math.floor(Math.random()*999);window.today=()=>new Date().toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});
+window.openModal=(title,body,submitLabel="Save",onSubmit=null)=>{const back=$("#modalBackdrop"),modal=$("#modal");modal.innerHTML=`<h3>${title}</h3><form id="modalForm">${body}<div class="modal-footer"><button type="button" class="btn btn-outline" id="modalCancel">Cancel</button><button class="btn btn-primary">${submitLabel}</button></div></form>`;back.classList.add("show");$("#modalCancel").onclick=()=>back.classList.remove("show");$("#modalForm").onsubmit=e=>{e.preventDefault();if(onSubmit)onSubmit(new FormData(e.currentTarget));back.classList.remove("show")}};
+window.field=(label,name,value="",type="text",required=true)=>`<div class="form-group"><label>${label}</label><input class="field" name="${name}" type="${type}" value="${escapeHTML(value)}" ${required?"required":""}></div>`;
+window.selectField=(label,name,options,value)=>`<div class="form-group"><label>${label}</label><select class="select-field" name="${name}">${options.map(o=>`<option ${o===value?"selected":""}>${o}</option>`).join("")}</select></div>`;
+window.pageHeader=(title,desc,action="")=>`<div class="page-heading"><div><h1>${title}</h1><p>${desc}</p></div><div class="heading-actions">${action}</div></div>`;
+window.statusBadge=s=>`<span class="status ${String(s).toLowerCase()}">${s}</span>`;
